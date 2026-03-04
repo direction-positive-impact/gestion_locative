@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Reçu Paiement{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-success text-white">
+            <h5 class="mb-0">Reçu de paiement</h5>
+        </div>
+        <div class="card-body">
+            <p><strong>Locataire :</strong> {{ paiement.bail.locataire.nom }} {{ paiement.bail.locataire.prenom }}</p>
+            <p><strong>Proprietaire :</strong> {{ paiement.bail.unite_locative.bien.client.nom }}</p>
+            <p><strong>Bien / Unité :</strong> {{ paiement.bail.unite_locative.bien.nom }} / {{ paiement.bail.unite_locative.nom }}</p>
+            <p><strong>Mois concerné :</strong> {{ paiement.mois_concerne|date:"m/Y" }}</p>
+            <p><strong>Loyer attendu :</strong> {{ paiement.montant_attendu }} FCFA</p>
+            <p><strong>Montant reçu :</strong> {{ paiement.montant_recu }} FCFA</p>
+            <p><strong>Type de paiement :</strong> {{ paiement.get_type_paiement_display }}</p>
+            <p><strong>Référence :</strong> {{ paiement.reference }}</p>
+            <p><strong>Statut :</strong> {{ paiement.get_statut_display }}</p>
+            <p><strong>Date de paiement :</strong> {{ paiement.date_paiement|date:"d/m/Y" }}</p>
+            <p><strong>Notes :</strong> {{ paiement.notes }}</p>
+            <hr>
+            <p class="text-end"><em>Reçu généré le {{ now|date:"d/m/Y H:i" }}</em></p>
+        </div>
+        <div class="card-footer d-flex justify-content-end">
+            <a href="{% url 'paiement_list' %}" class="btn btn-secondary me-2">Retour</a>
+            <button onclick="window.print()" class="btn btn-primary">Imprimer le reçu</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

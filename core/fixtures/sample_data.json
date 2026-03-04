@@ -1,0 +1,202 @@
+[
+  {
+    "model": "core.client",
+    "pk": 1,
+    "fields": {
+      "nom": "Immobilier Parisien SARL",
+      "email": "contact@immobilier-parisien.fr",
+      "telephone": "01.45.67.89.12",
+      "adresse": "15 Avenue des Champs-Élysées",
+      "siret": "12345678901234",
+      "taux_commission": "8.50",
+      "devise": "EUR",
+      "actif": true,
+      "date_creation": "2024-01-15T10:00:00Z"
+    }
+  },
+  {
+    "model": "core.client",
+    "pk": 2,
+    "fields": {
+      "nom": "Gestion Lyonnaise",
+      "email": "admin@gestion-lyonnaise.fr",
+      "telephone": "04.78.90.12.34",
+      "adresse": "25 Rue de la République",
+      "siret": "98765432109876",
+      "taux_commission": "7.00",
+      "devise": "EUR",
+      "actif": true,
+      "date_creation": "2024-02-01T09:30:00Z"
+    }
+  },
+  {
+    "model": "core.customuser",
+    "pk": 1,
+    "fields": {
+      "username": "admin",
+      "email": "admin@gestion-locative.fr",
+      "first_name": "Administrateur",
+      "last_name": "Système",
+      "telephone": "01.23.45.67.89",
+      "role": "admin",
+      "client": null,
+      "actif": true,
+      "is_staff": true,
+      "is_superuser": true,
+      "date_joined": "2024-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "core.customuser",
+    "pk": 2,
+    "fields": {
+      "username": "gestionnaire1",
+      "email": "gestionnaire@immobilier-parisien.fr",
+      "first_name": "Marie",
+      "last_name": "Dupont",
+      "telephone": "01.45.67.89.13",
+      "role": "gestionnaire",
+      "client": 1,
+      "actif": true,
+      "is_staff": true,
+      "is_superuser": false,
+      "date_joined": "2024-01-15T10:30:00Z"
+    }
+  },
+  {
+    "model": "core.customuser",
+    "pk": 3,
+    "fields": {
+      "username": "proprietaire1",
+      "email": "proprietaire@example.com",
+      "first_name": "Jean",
+      "last_name": "Martin",
+      "telephone": "06.12.34.56.78",
+      "role": "proprietaire",
+      "client": 1,
+      "actif": true,
+      "is_staff": false,
+      "is_superuser": false,
+      "date_joined": "2024-01-20T14:00:00Z"
+    }
+  },
+  {
+    "model": "core.bienimmobilier",
+    "pk": 1,
+    "fields": {
+      "client": 1,
+      "nom": "Résidence Les Jardins",
+      "type_bien": "appartement",
+      "adresse": "123 Rue de Rivoli",
+      "ville": "Paris",
+      "code_postal": "75001",
+      "surface": "1200.00",
+      "nb_pieces": 45,
+      "valeur_acquisition": "2500000.00",
+      "charges_copropriete": "850.00",
+      "actif": true,
+      "date_creation": "2024-01-16T11:00:00Z"
+    }
+  },
+  {
+    "model": "core.bienimmobilier",
+    "pk": 2,
+    "fields": {
+      "client": 1,
+      "nom": "Villa Montmartre",
+      "type_bien": "maison",
+      "adresse": "45 Rue des Abbesses",
+      "ville": "Paris",
+      "code_postal": "75018",
+      "surface": "180.00",
+      "nb_pieces": 6,
+      "valeur_acquisition": "850000.00",
+      "charges_copropriete": "0.00",
+      "actif": true,
+      "date_creation": "2024-01-18T09:15:00Z"
+    }
+  },
+  {
+    "model": "core.unitelocative",
+    "pk": 1,
+    "fields": {
+      "bien": 1,
+      "nom": "Appartement 2A",
+      "surface": "65.00",
+      "nb_pieces": 3,
+      "loyer_base": "1800.00",
+      "charges": "150.00",
+      "depot_garantie": "1800.00",
+      "disponible": false,
+      "date_creation": "2024-01-16T11:30:00Z"
+    }
+  },
+  {
+    "model": "core.unitelocative",
+    "pk": 2,
+    "fields": {
+      "bien": 1,
+      "nom": "Appartement 3B",
+      "surface": "45.00",
+      "nb_pieces": 2,
+      "loyer_base": "1400.00",
+      "charges": "120.00",
+      "depot_garantie": "1400.00",
+      "disponible": false,
+      "date_creation": "2024-01-16T11:35:00Z"
+    }
+  },
+  {
+    "model": "core.unitelocative",
+    "pk": 3,
+    "fields": {
+      "bien": 2,
+      "nom": "Villa complète",
+      "surface": "180.00",
+      "nb_pieces": 6,
+      "loyer_base": "3200.00",
+      "charges": "200.00",
+      "depot_garantie": "6400.00",
+      "disponible": true,
+      "date_creation": "2024-01-18T09:30:00Z"
+    }
+  },
+  {
+    "model": "core.locataire",
+    "pk": 1,
+    "fields": {
+      "client": 1,
+      "nom": "Dubois",
+      "prenom": "Sophie",
+      "email": "sophie.dubois@email.com",
+      "telephone": "06.78.90.12.34",
+      "adresse": "123 Rue de Rivoli, Apt 2A",
+      "ville": "Paris",
+      "code_postal": "75001",
+      "date_naissance": "1985-03-15",
+      "profession": "Ingénieure informatique",
+      "revenus_mensuels": "4500.00",
+      "actif": true,
+      "date_creation": "2024-01-20T10:00:00Z"
+    }
+  },
+  {
+    "model": "core.locataire",
+    "pk": 2,
+    "fields": {
+      "client": 1,
+      "nom": "Leroy",
+      "prenom": "Thomas",
+      "email": "thomas.leroy@email.com",
+      "telephone": "06.56.78.90.12",
+      "adresse": "123 Rue de Rivoli, Apt 3B",
+      "ville": "Paris",
+      "code_postal": "75001",
+      "date_naissance": "1990-07-22",
+      "profession": "Designer graphique",
+      "revenus_mensuels": "3200.00",
+      "actif": true,
+      "date_creation": "2024-02-01T14:30:00Z"
+    }
+  }
+]

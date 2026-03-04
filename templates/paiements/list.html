@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Paiements - Gestion Locative{% endblock %}
+
+{% block page_title %}Liste des paiements{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Paiements</h5>
+        <a href="{% url 'paiement_create' %}" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-circle"></i> Ajouter
+        </a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover table-bordered">
+                <thead>
+                    <tr>
+                        <th>Locataire</th>
+                        <th>Bien / Unité</th>
+                        <th>Mois concerné</th>
+                        <th>Montant attendu</th>
+                        <th>Montant reçu</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for paiement in paiements %}
+                    <tr>
+                        <td>{{ paiement.bail.locataire.nom }} {{ paiement.bail.locataire.prenom }}</td>
+                        <td>{{ paiement.bail.unite_locative.bien.nom }} / {{ paiement.bail.unite_locative.nom }}</td>
+                        <td>{{ paiement.mois_concerne|date:"m/Y" }}</td>
+                        <td>{{ paiement.montant_attendu }}€</td>
+                        <td>{{ paiement.montant_recu }}€</td>
+                        <td>
+                            <span class="badge bg-{% if paiement.statut == 'recu' %}success{% elif paiement.statut == 'en_retard' %}danger{% else %}warning{% endif %}">
+                                {{ paiement.get_statut_display }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{% url 'paiement_detail' paiement.id %}" class="btn btn-info btn-sm">Voir</a>
+                            <a href="{% url 'paiement_update' paiement.id %}" class="btn btn-warning btn-sm">Modifier</a>
+                            <a href="{% url 'paiement_delete' paiement.id %}" class="btn btn-danger btn-sm">Supprimer</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">Aucun paiement trouvé</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

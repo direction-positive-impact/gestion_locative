@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block page_title %}Détails Proprietaire{% endblock %}
+{% block content %}
+<h3>{{ client.nom }}</h3>
+<p>Email: {{ client.email }}</p>
+<p>Téléphone: {{ client.telephone }}</p>
+<p>Actif: {{ client.actif }}</p>
+<a href="{% url 'client_update' client.id %}" class="btn btn-secondary">Modifier</a>
+<a href="{% url 'client_delete' client.id %}" class="btn btn-danger">Supprimer</a>
+{% endblock %}

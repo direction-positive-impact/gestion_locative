@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Locataires - Gestion Locative{% endblock %}
+
+{% block page_title %}Liste des locataires{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Locataires</h5>
+        <a href="{% url 'locataire_create' %}" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-circle"></i> Ajouter
+        </a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover table-bordered">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Proprietaire</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for locataire in locataires %}
+                    <tr>
+                        <td>{{ locataire.nom }}</td>
+                        <td>{{ locataire.prenom }}</td>
+                        <td>{{ locataire.client.nom }}</td>
+                        <td>
+                            <a href="{% url 'locataire_detail' locataire.id %}" class="btn btn-info btn-sm">Voir</a>
+                            <a href="{% url 'locataire_update' locataire.id %}" class="btn btn-warning btn-sm">Modifier</a>
+                            <a href="{% url 'locataire_delete' locataire.id %}" class="btn btn-danger btn-sm">Supprimer</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">Aucun locataire trouvé</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

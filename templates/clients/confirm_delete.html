@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block page_title %}Confirmer la suppression{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <p>Voulez-vous vraiment supprimer le client <strong>{{ client.nom }}</strong> ?</p>
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Supprimer</button>
+            <a href="{% url 'client_list' %}" class="btn btn-secondary">Annuler</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

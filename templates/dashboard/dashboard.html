@@ -1,0 +1,341 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Gestion Locative{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block page_actions %}
+<button class="btn btn-outline-primary" onclick="refreshDashboard()">
+    <i class="bi bi-arrow-clockwise me-1"></i>
+    Actualiser
+</button>
+{% endblock %}
+
+{% block content %}
+<!-- Statistiques principales -->
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stats-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="stats-number">{{ stats.total_biens }}</div>
+                        <div class="text-white-50">Biens immobiliers</div>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-building" style="font-size: 2rem; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stats-card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="stats-number">{{ stats.taux_occupation }}%</div>
+                        <div class="text-white-50">Taux d'occupation</div>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-pie-chart" style="font-size: 2rem; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stats-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="stats-number">{{ stats.revenus_mois|floatformat:0 }}€</div>
+                        <div class="text-white-50">Revenus ce mois</div>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-cash-coin" style="font-size: 2rem; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stats-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="stats-number">{{ stats.impayes|floatformat:0 }}€</div>
+                        <div class="text-white-50">Impayés</div>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-exclamation-triangle" style="font-size: 2rem; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistiques secondaires -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">{{ stats.total_locataires }}</h5>
+                <p class="card-text text-muted">Locataires actifs</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">{{ stats.baux_actifs }}</h5>
+                <p class="card-text text-muted">Baux actifs</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title text-warning">{{ stats.baux_expirants }}</h5>
+                <p class="card-text text-muted">Baux expirant</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title text-danger">{{ stats.documents_expires }}</h5>
+                <p class="card-text text-muted">Documents expirés</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Graphiques -->
+<div class="row mb-4">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-graph-up me-2"></i>
+                    Évolution des revenus (12 derniers mois)
+                </h5>
+            </div>
+            <div class="card-body">
+                <canvas id="revenusChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-pie-chart me-2"></i>
+                    Répartition des biens
+                </h5>
+            </div>
+            <div class="card-body">
+                <canvas id="biensChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tableaux récents -->
+<div class="row">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-clock-history me-2"></i>
+                    Derniers paiements
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if derniers_paiements %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Locataire</th>
+                                <th>Montant</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for paiement in derniers_paiements %}
+                            <tr>
+                                <td>{{ paiement.bail.locataire }}</td>
+                                <td>{{ paiement.montant_recu }}€</td>
+                                <td>
+                                    <span class="badge bg-{% if paiement.statut == 'recu' %}success{% elif paiement.statut == 'en_retard' %}danger{% else %}warning{% endif %}">
+                                        {{ paiement.get_statut_display }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center">Aucun paiement récent</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-calendar-event me-2"></i>
+                    Prochaines échéances
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if prochaines_echeances %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Locataire</th>
+                                <th>Montant</th>
+                                <th>Échéance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for paiement in prochaines_echeances %}
+                            <tr>
+                                <td>{{ paiement.bail.locataire }}</td>
+                                <td>{{ paiement.montant_attendu }}€</td>
+                                <td>{{ paiement.date_echeance|date:"d/m/Y" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center">Aucune échéance prochaine</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let revenusChart, biensChart;
+
+// Initialiser les graphiques au chargement de la page
+document.addEventListener('DOMContentLoaded', function() {
+    loadDashboardCharts();
+});
+
+function loadDashboardCharts() {
+    fetch('{% url "dashboard_stats_api" %}')
+        .then(response => response.json())
+        .then(data => {
+            createRevenusChart(data.revenus_par_mois);
+            createBiensChart(data.biens_par_type);
+        })
+        .catch(error => {
+            console.error('Erreur lors du chargement des données:', error);
+        });
+}
+
+function createRevenusChart(data) {
+    const ctx = document.getElementById('revenusChart').getContext('2d');
+    
+    if (revenusChart) {
+        revenusChart.destroy();
+    }
+    
+    revenusChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: data.map(item => item.mois),
+            datasets: [{
+                label: 'Revenus (€)',
+                data: data.map(item => item.revenus),
+                borderColor: 'rgb(102, 126, 234)',
+                backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return value + '€';
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+function createBiensChart(data) {
+    const ctx = document.getElementById('biensChart').getContext('2d');
+    
+    if (biensChart) {
+        biensChart.destroy();
+    }
+    
+    const colors = [
+        '#667eea', '#764ba2', '#f093fb', '#f5576c',
+        '#4facfe', '#00f2fe', '#43e97b', '#38f9d7'
+    ];
+    
+    biensChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: data.map(item => item.type_bien.charAt(0).toUpperCase() + item.type_bien.slice(1)),
+            datasets: [{
+                data: data.map(item => item.count),
+                backgroundColor: colors.slice(0, data.length),
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+}
+
+function refreshDashboard() {
+    // Animation de chargement
+    const button = event.target.closest('button');
+    showLoading(button);
+    
+    // Recharger les données
+    setTimeout(() => {
+        loadDashboardCharts();
+        location.reload();
+    }, 1000);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block page_title %}Détails Locataire{% endblock %}
+{% block content %}
+<h3>{{ locataire.nom }} {{ locataire.prenom }}</h3>
+<p>Email: {{ locataire.email }}</p>
+<p>Téléphone: {{ locataire.telephone }}</p>
+<p>Client: {{ locataire.client.nom }}</p>
+<p>Actif: {% if locataire.actif %}Oui{% else %}Non{% endif %}</p>
+<a href="{% url 'locataire_update' locataire.id %}" class="btn btn-secondary">Modifier</a>
+<a href="{% url 'locataire_delete' locataire.id %}" class="btn btn-danger">Supprimer</a>
+{% endblock %}

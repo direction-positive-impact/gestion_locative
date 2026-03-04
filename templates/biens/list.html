@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}Biens immobiliers - Gestion Locative{% endblock %}
+
+{% block page_title %}Biens immobiliers{% endblock %}
+
+{% block page_actions %}
+<a href="{% url 'bien_create' %}" class="btn btn-primary">
+    <i class="bi bi-plus-circle me-1"></i>
+    Nouveau bien
+</a>
+{% endblock %}
+
+{% block content %}
+<!-- Filtres -->
+<div class="row mb-3">
+    <div class="col-md-4">
+        <select class="form-select" onchange="filterByClient(this.value)">
+            <option value="">Tous les clients</option>
+            {% for client in accessible_clients %}
+            <option value="{{ client.id }}" {% if client.id|stringformat:"s" == selected_client_id %}selected{% endif %}>
+                {{ client.nom }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-building me-2"></i>
+                    Liste des biens immobiliers
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if biens %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Type</th>
+                                <th>Ville</th>
+                                <th>Surface</th>
+                                <th>Unités</th>
+                                <th>propriétaire</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for bien in biens %}
+                            <tr>
+                                <td>
+                                    <strong>{{ bien.nom }}</strong>
+                                    <br>
+                                    <small class="text-muted">{{ bien.adresse|truncatechars:50 }}</small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info">{{ bien.get_type_bien_display }}</span>
+                                </td>
+                                <td>{{ bien.ville }}</td>
+                                <td>
+                                    {% if bien.surface %}
+                                        {{ bien.surface }} m²
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ bien.unites.count }} unité{{ bien.unites.count|pluralize }}</span>
+                                </td>
+                                <td>{{ bien.client.nom }}</td>
+                                <td>
+                                    <span class="badge bg-{% if bien.actif %}success{% else %}secondary{% endif %}">
+                                        {% if bien.actif %}Actif{% else %}Inactif{% endif %}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="{% url 'bien_detail' bien.id %}" class="btn btn-outline-primary" title="Voir">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <a href="{% url 'bien_update' bien.id %}" class="btn btn-outline-secondary" title="Modifier">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="bi bi-building" style="font-size: 3rem; color: #dee2e6;"></i>
+                    <h5 class="mt-3 text-muted">Aucun bien trouvé</h5>
+                    <p class="text-muted">Commencez par ajouter votre premier bien immobilier.</p>
+                    <a href="{% url 'bien_create' %}" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-1"></i>
+                        Ajouter un bien
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function filterByClient(clientId) {
+    const url = new URL(window.location);
+    if (clientId) {
+        url.searchParams.set('client_id', clientId);
+    } else {
+        url.searchParams.delete('client_id');
+    }
+    window.location = url;
+}
+</script>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Baux - Gestion Locative{% endblock %}
+
+{% block page_title %}Liste des baux{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">Baux</h5>
+        <a href="{% url 'bail_create' %}" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-circle"></i> Ajouter
+        </a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover table-bordered">
+                <thead>
+                    <tr>
+                        <th>Locataire</th>
+                        <th>Bien</th>
+                        <th>Unité</th>
+                        <th>Date début</th>
+                        <th>Date fin</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for bail in baux %}
+                    <tr>
+                        <td>{{ bail.locataire }}</td>
+                        <td>{{ bail.unite_locative.bien.nom }}</td>
+                        <td>{{ bail.unite_locative.nom }}</td>
+                        <td>{{ bail.date_debut|date:"d/m/Y" }}</td>
+                        <td>{{ bail.date_fin|date:"d/m/Y" }}</td>
+                        <td>
+                            <span class="badge bg-{% if bail.statut == 'actif' %}success{% else %}secondary{% endif %}">
+                                {{ bail.get_statut_display }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{% url 'bail_detail' bail.id %}" class="btn btn-info btn-sm">Voir</a>
+                            <a href="{% url 'bail_update' bail.id %}" class="btn btn-warning btn-sm">Modifier</a>
+                            <a href="{% url 'bail_delete' bail.id %}" class="btn btn-danger btn-sm">Supprimer</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">Aucun bail trouvé</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

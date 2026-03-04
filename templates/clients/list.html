@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Proprietaires - Gestion Locative{% endblock %}
+
+{% block page_title %}Proprietaires{% endblock %}
+
+{% block page_actions %}
+{% if user.role == 'admin' %}
+<a href="{% url 'client_create' %}" class="btn btn-primary">
+    <i class="bi bi-plus-circle me-1"></i>
+    Nouveau proprietaire
+</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-people me-2"></i>
+                    Liste des proprietaires
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if clients %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Email</th>
+                                <th>Téléphone</th>
+                                <th>SIRET</th>
+                                <th>Commission</th>
+                                <th>Statut</th>
+                                <th>Date création</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for client in clients %}
+                            <tr>
+                                <td>
+                                    <strong>{{ client.nom }}</strong>
+                                </td>
+                                <td>{{ client.email }}</td>
+                                <td>{{ client.telephone|default:"-" }}</td>
+                                <td>{{ client.siret|default:"-" }}</td>
+                                <td>{{ client.taux_commission }}%</td>
+                                <td>
+                                    <span class="badge bg-{% if client.actif %}success{% else %}secondary{% endif %}">
+                                        {% if client.actif %}Actif{% else %}Inactif{% endif %}
+                                    </span>
+                                </td>
+                                <td>{{ client.date_creation|date:"d/m/Y" }}</td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="#" class="btn btn-outline-primary" title="Voir">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        {% if user.role == 'admin' %}
+                                        <a href="#" class="btn btn-outline-secondary" title="Modifier">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="bi bi-people" style="font-size: 3rem; color: #dee2e6;"></i>
+                    <h5 class="mt-3 text-muted">Aucun proprietaire trouvé</h5>
+                    <p class="text-muted">Commencez par ajouter votre premier proprietaire.</p>
+                    {% if user.role == 'admin' %}
+                    <a href="#" class="btn btn-primary">
+                        <i class="bi bi-plus-circle me-1"></i>
+                        Ajouter un proprietaire
+                    </a>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
